@@ -37,7 +37,7 @@ Tailscale are interactive, one-time, manual steps). Read, in order:
 
 ## Repository layout
 
-```
+```tree
 janus/
 ├── README.md
 ├── LICENSE
