@@ -11,12 +11,18 @@
 # For userspace mode (the fallback), append `--tun=userspace-networking` to ARGS
 # and remove /jffs/scripts/firewall-start.
 
-ENABLED=yes
-PROCS=tailscaled
-PRECMD="modprobe tun"
-ARGS="--state=/opt/var/tailscaled.state --statedir=/opt/var/lib/tailscale"
-PREARGS="nohup"
-DESC=$PROCS
 PATH=/opt/sbin:/opt/bin:/opt/usr/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Service definition
+PROCS="tailscaled"
+DESC="$PROCS"
+ENABLED="yes"
+
+# Startup commands
+PRECMD="modprobe tun"
+PREARGS="nohup"
+
+# Daemon arguments
+ARGS="--state=/opt/var/tailscaled.state --statedir=/opt/var/lib/tailscale"
 
 . /opt/etc/init.d/rc.func
